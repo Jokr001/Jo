@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Surprise 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+    animation: bgChange 6s infinite alternate;
+    transition: opacity 1.5s ease;
+}
+
+body.fade-out {
+    opacity: 0;
+}
+
+/* Background color animation */
+@keyframes bgChange {
+    0% { background: #ff758c; }
+    25% { background: #ff7eb3; }
+    50% { background: #ff9a9e; }
+    75% { background: #fad0c4; }
+    100% { background: #ffc3a0; }
+}
+
+/* Romantic glowing text */
+h1 {
+    font-size: 2.4rem;
+    max-width: 750px;
+    font-family: 'Great Vibes', 'Dancing Script', cursive;
+    letter-spacing: 1px;
+    line-height: 1.4;
+    animation: fadeIn 3s ease forwards, glow 3s ease-in-out infinite alternate;
+    opacity: 0;
+    text-shadow: 0 0 10px rgba(255,255,255,0.6);
+    z-index: 2;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px rgba(255,255,255,0.6), 0 0 20px rgba(255,182,193,0.6);
+    }
+    to {
+        text-shadow: 0 0 20px rgba(255,255,255,0.9), 0 0 40px rgba(255,105,180,0.9);
+    }
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.8);
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<h1>
+From the moment you said yes, my world felt brighter. You bring warmth to my days, laughter to my nights, and a kind of happiness that words can barely describe. Every smile of yours feels like a little victory for my heart. I don’t just want today to be special — I want every day with you to feel magical, comforting, and full of beautiful memories. Thank you for being you, and for choosing me. 💖
+</h1>
+
+<script>
+// Floating hearts generator
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+setInterval(createHeart, 400);
+
+// Confetti generator
+function createConfetti() {
+    const confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+    confetti.style.left = Math.random() * window.innerWidth + "px";
+    confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 70%)`;
+    confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(confetti);
+
+    setTimeout(() => confetti.remove(), 5000);
+}
+setInterval(createConfetti, 200);
+
+// Redirect after 18 seconds with smooth fade
+setTimeout(() => {
+    document.body.classList.add("fade-out");
+    setTimeout(() => {
+        window.location.href = "flowers.html";
+    }, 1500);
+}, 18000);
+</script>
+
+</body>
+</html>
